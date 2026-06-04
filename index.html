@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beamlak Mulatu | Frontend Developer</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto;
+        background: #05070d;
+        color: #e5e7eb;
+        line-height: 1.75;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(
+            circle at 20% 10%,
+            rgba(255, 215, 0, 0.08),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 80% 40%,
+            rgba(59, 130, 246, 0.08),
+            transparent 45%
+          );
+        pointer-events: none;
+      }
+
+      nav {
+        position: fixed;
+        top: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(10, 12, 18, 0.7);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 999px;
+        padding: 12px 26px;
+        z-index: 1000;
+      }
+
+      nav ul {
+        display: flex;
+        gap: 20px;
+        list-style: none;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #cbd5e1;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: 0.25s;
+      }
+
+      nav a:hover {
+        color: #d4af37;
+      }
+
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 2rem;
+      }
+
+      .hero img {
+        width: 220px;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid rgba(212, 175, 55, 0.8);
+        box-shadow: 0 0 80px rgba(212, 175, 55, 0.12);
+        margin-bottom: 2rem;
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+      }
+
+      .hero p {
+        max-width: 750px;
+        margin-top: 10px;
+        color: #94a3b8;
+        font-size: 1.1rem;
+      }
+
+      .btn {
+        margin-top: 25px;
+        display: inline-block;
+        text-decoration: none;
+        border: 1px solid #d4af37;
+        color: #d4af37;
+        padding: 12px 28px;
+        border-radius: 999px;
+        font-weight: 600;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        background: #d4af37;
+        color: #05070d;
+      }
+
+      .team-hub {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 22px;
+        margin-top: 35px;
+        flex-wrap: wrap;
+      }
+
+      .member {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: #94a3b8;
+        font-size: 0.75rem;
+        transition: 0.3s;
+      }
+
+      .member img {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid rgba(212, 175, 55, 0.4);
+      }
+
+      .member:hover img {
+        transform: scale(1.12);
+        border-color: #d4af37;
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+      }
+
+      .container {
+        width: min(1050px, 90%);
+        margin: auto;
+      }
+
+      section {
+        padding: 100px 0;
+      }
+
+      .section-title {
+        font-size: 1.6rem;
+        color: #d4af37;
+        margin-bottom: 22px;
+      }
+
+      .card {
+        border-left: 2px solid rgba(212, 175, 55, 0.4);
+        padding: 20px;
+        color: #cbd5e1;
+      }
+
+      .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .skill {
+        padding: 8px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        font-size: 0.9rem;
+      }
+
+      .projects {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .project-card {
+        padding: 18px 20px;
+        border-left: 2px solid rgba(212, 175, 55, 0.3);
+        text-decoration: none;
+        color: inherit;
+        transition: 0.25s;
+      }
+
+      .project-card:hover {
+        border-left: 2px solid #d4af37;
+        transform: translateX(6px);
+      }
+
+      .project-card h3 {
+        color: #f8fafc;
+      }
+
+      .project-card p {
+        color: #94a3b8;
+      }
+
+      footer {
+        text-align: center;
+        padding: 50px;
+        color: #64748b;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      a {
+        color: rgb(81, 81, 224);
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.6rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero">
+      <img src="beamlak1.jpg" alt="Beamlak" />
+
+      <h1>Beamlak Mulatu</h1>
+
+      <p>
+        Hey! I’m Beamlak Mulatu — a self-taught frontend developer focused on
+        building clean, responsive, and user-friendly websites using HTML, CSS,
+        and JavaScript. I turn ideas and designs into real working websites that
+        perform well on all devices.
+      </p>
+
+      <p style="margin-top: 10px; color: #d4af37">
+        Available for freelance frontend work • HTML • CSS • JavaScript
+      </p>
+
+      <a href="#projects" class="btn">View My Work</a>
+    </header>
+
+    <div class="container">
+      <section id="about">
+        <h2 class="section-title">ABOUT</h2>
+        <div class="card">
+          I’m a frontend developer with hands-on experience in HTML, CSS, and
+          JavaScript, focused on building structured and maintainable UI
+          components. My workflow is: design breakdown → semantic HTML →
+          responsive CSS → JavaScript functionality. I enjoy solving UI
+          problems, improving layouts, and making websites responsive and
+          user-friendly. I’m currently building freelance experience through
+          real projects and small client-style work.
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2 class="section-title">SKILLS</h2>
+        <div class="skills">
+          <div class="skill">HTML5 (Semantic)</div>
+          <div class="skill">CSS3 (Flexbox / Grid)</div>
+          <div class="skill">JavaScript (DOM)</div>
+          <div class="skill">Responsive Design</div>
+          <div class="skill">Webpack</div>
+          <div class="skill">NPM</div>
+          <div class="skill">Git & GitHub</div>
+          <div class="skill">Debugging</div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2 class="section-title">PROJECTS</h2>
+
+        <div class="projects">
+          <section id="projects">
+            <h2 class="section-title">PROJECTS</h2>
+
+            <div class="projects">
+              <a
+                class="project-card"
+                href="https://lonaibeamos.github.io/Todo-List/"
+                target="_blank"
+              >
+                <h3>To-Do App</h3>
+                <p>
+                  Modular JavaScript application built with Webpack. Focused on
+                  DOM manipulation, state handling, and clean code structure.
+                </p>
+              </a>
+
+              <a
+                class="project-card"
+                href="https://lonaibeamos.github.io/luxemart-front-end/"
+                target="_blank"
+              >
+                <h3>Luxemart E-Commerce Frontend</h3>
+                <p>
+                  Multi-page e-commerce frontend UI built with HTML, CSS, and
+                  JavaScript. Focused on layout design, product display UI, and
+                  responsive structure.
+                </p>
+              </a>
+
+              <a
+                class="project-card"
+                href="https://lonaibeamos.github.io/multi-person-portfolio/"
+                target="_blank"
+              >
+                <h3>Multi-Person Portfolio</h3>
+                <p>
+                  Collaborative-style portfolio website showcasing multiple
+                  profiles with clean navigation and responsive UI design.
+                </p>
+              </a>
+
+              <a
+                class="project-card"
+                href="https://lonaibeamos.github.io/Tic-Tac-Toe/"
+                target="_blank"
+              >
+                <h3>Tic-Tac-Toe Game</h3>
+                <p>
+                  Interactive JavaScript game with win detection logic and
+                  dynamic UI updates using DOM manipulation.
+                </p>
+              </a>
+
+              <a
+                class="project-card"
+                href="https://lonaibeamos.github.io/Admin-Dashboard/"
+                target="_blank"
+              >
+                <h3>Admin Dashboard (Demo UI)</h3>
+                <p>
+                  Responsive admin dashboard UI layout built with HTML and CSS.
+                  Focused on grid systems, layout structuring, and clean UI
+                  hierarchy.
+                </p>
+              </a>
+
+              <a
+                class="project-card"
+                href="https://lonaibeamos.github.io/simple-fun-DBZ-sign-up-form/"
+                target="_blank"
+              >
+                <h3>DBZ Sign-Up Form</h3>
+                <p>
+                  Fun themed signup form with validation-style UI design and
+                  clean responsive styling.
+                </p>
+              </a>
+
+              <a
+                class="project-card"
+                href="https://lonaibeamos.github.io/CalculatorinJavaScript/x"
+                target="_blank"
+              >
+                <h3>JavaScript Calculator</h3>
+                <p>
+                  Functional calculator built with vanilla JavaScript. Handles
+                  arithmetic operations with clean UI and button interactions.
+                </p>
+              </a>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2 class="section-title">CONTACT</h2>
+        <div class="card">
+          <p>Open to freelance frontend work on Upwork.</p>
+          <br />
+          <a href="mailto:lonaibeamos@gmail.com">lonaibeamos@gmail.com</a>
+          <br />
+          <a href="https://github.com/Lonaibeamos" target="_blank">
+            github.com/Lonaibeamos
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <footer>© 2026 Beamlak Mulatu • Frontend Developer</footer>
+  </body>
+</html>
